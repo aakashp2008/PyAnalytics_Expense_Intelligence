@@ -4,3 +4,7 @@ __pycache__/
 venv/
 .env
 .idea/
+expenses.db
+expenses.db-shm
+expenses.db-wal
+report.json

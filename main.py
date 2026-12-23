@@ -1,224 +1,117 @@
+"""Command-line interface for PyAnalytics Expense Intelligence."""
+import argparse
+import sys
+from pathlib import Path
 
-import os
-from datetime import datetime
-
-from tracker import ExpenseTracker
+import db
 from analytics import display_monthly_summary
-from visuals import generate_expense_charts
-from pdf_report import generate_pdf_report
+from tracker import Expense, ExpenseTracker
 
 
-APP_NAME = "PyAnalytics"
-VERSION = "1.2.0"
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog="main.py",
+        description="Track expenses, import CSV data, and generate spending summaries.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-CSV_FILE = os.path.join(BASE_DIR, "data", "expenses.csv")
+    imp = sub.add_parser("import", help="Import expenses from a CSV file")
+    imp.add_argument("path", help="Path to the source CSV file")
+
+    summary = sub.add_parser("summary", help="Show total and category-wise spending")
+    summary.add_argument("--month", help="Filter by month in YYYY-MM format")
+
+    add = sub.add_parser("add", help="Add one expense to the database")
+    add.add_argument("--date", required=True, help="Expense date (YYYY-MM-DD)")
+    add.add_argument("--category", required=True, help="Expense category")
+    add.add_argument("--description", required=True, help="Expense description")
+    add.add_argument("--amount", required=True, type=float, help="Positive expense amount")
+
+    delete = sub.add_parser("delete", help="Delete an expense by its database ID")
+    delete.add_argument("id", type=int, help="Expense ID shown by the list command")
+
+    export = sub.add_parser("export", help="Export saved expenses to CSV")
+    export.add_argument("--format", choices=["csv"], default="csv", help="Export format")
+    export.add_argument("--output", default="data/expenses_export.csv", help="Output CSV path")
+
+    sub.add_parser("list", help="List all saved expenses")
+    search = sub.add_parser("search", help="Search by date, category, or description")
+    search.add_argument("keyword")
+    charts = sub.add_parser("charts", help="Generate spending charts")
+    report = sub.add_parser("report", help="Generate the PDF analytics report")
+    return parser
 
 
-def total_spent(expenses):
-    return sum(item["amount"] for item in expenses)
-
-
-def totals_by_category(expenses):
-    category_totals = {}
-
-    for item in expenses:
-        category = item["category"]
-        category_totals[category] = (
-            category_totals.get(category, 0) + item["amount"]
-        )
-
-    return category_totals
-
-
-def biggest_expense(expenses):
-    if not expenses:
-        return None
-
-    return max(expenses, key=lambda item: item["amount"])
-
-
-def show_all_expenses(expenses):
-    print("\n--------------- ALL EXPENSES ---------------")
-
-    if not expenses:
-        print("No expenses available.")
+def print_summary(month=None):
+    records = db.get_all(month=month)
+    if not records:
+        print(f"No expenses found{f' for {month}' if month else ''}.")
         return
-
-    for item in expenses:
-        print(
-            f'{item["date"]} | '
-            f'{item["category"]:<15} | '
-            f'{item["description"]:<22} | '
-            f'Rs. {item["amount"]:,.2f}'
-        )
-
-
-def show_category_totals(expenses):
-    print("\n---------- CATEGORY-WISE SPENDING ----------")
-
-    if not expenses:
-        print("No expenses available.")
-        return
-
-    category_totals = totals_by_category(expenses)
-
-    for category, amount in sorted(category_totals.items()):
-        print(f"{category:<18} Rs. {amount:,.2f}")
+    total = sum(row["amount"] for row in records)
+    print("\nPYANALYTICS EXPENSE SUMMARY")
+    if month:
+        print(f"Month: {month}")
+    print(f"Number of expenses : {len(records)}")
+    print(f"Total spent        : ₹{total:,.2f}")
+    print("\nCategory-wise spending")
+    for category, amount in db.totals_by_category(month=month).items():
+        print(f"{category:<18} ₹{amount:,.2f}")
 
 
-def show_biggest_expense(expenses):
-    print("\n-------------- BIGGEST EXPENSE --------------")
-
-    item = biggest_expense(expenses)
-
-    if not item:
-        print("No expenses available.")
-        return
-
-    print(f'Date        : {item["date"]}')
-    print(f'Category    : {item["category"]}')
-    print(f'Description : {item["description"]}')
-    print(f'Amount      : Rs. {item["amount"]:,.2f}')
-
-
-def show_overall_spending(expenses):
-    print("\n-------------- OVERALL SPENDING --------------")
-
-    total = total_spent(expenses)
-    average = total / len(expenses) if expenses else 0
-
-    print(f"Number of expenses : {len(expenses)}")
-    print(f"Total spent        : Rs. {total:,.2f}")
-    print(f"Average expense    : Rs. {average:,.2f}")
-
-    if expenses:
-        dates = [
-            datetime.strptime(item["date"], "%Y-%m-%d").date()
-            for item in expenses
-        ]
-
-        active_days = len(set(dates))
-        daily_average = total / active_days if active_days else 0
-
-        print(f"Days with expenses : {active_days}")
-        print(f"Average per day    : Rs. {daily_average:,.2f}")
-
-
-def search_expenses(expenses):
-    print("\n------------- SEARCH EXPENSES -------------")
-
-    if not expenses:
-        print("No expenses available to search.")
-        return
-
-    keyword = input(
-        "Enter date, category or description: "
-    ).strip().lower()
-
-    if not keyword:
-        print("Search keyword cannot be empty.")
-        return
-
-    results = [
-        item for item in expenses
-        if keyword in item["date"].lower()
-        or keyword in item["category"].lower()
-        or keyword in item["description"].lower()
-    ]
-
-    if not results:
-        print("\nNo matching expenses found.")
-        return
-
-    print(f"\nFound {len(results)} matching expense(s):")
-    print("-" * 85)
-
-    for item in results:
-        print(
-            f'{item["date"]} | '
-            f'{item["category"]:<15} | '
-            f'{item["description"]:<22} | '
-            f'Rs. {item["amount"]:,.2f}'
-        )
-
-    print("-" * 85)
-
-    matching_total = total_spent(results)
-    print(f"Matching expenses total: Rs. {matching_total:,.2f}")
-
-
-def main():
-
-    print("\n============================================")
-    print(f"       {APP_NAME} - EXPENSE INTELLIGENCE")
-    print(f"                 Version {VERSION}")
-    print("============================================")
-
-    tracker = ExpenseTracker(CSV_FILE)
-    tracker.load_expenses()
-
-    expenses = tracker.to_records()
-
-    print(f"\nSuccessfully loaded {len(expenses)} expense records.")
-
-    if tracker.skipped_rows:
-        print(f"Skipped invalid records: {tracker.skipped_rows}")
-
-    while True:
-
-        print("\n--------------- MAIN MENU ---------------")
-        print("1. Show all expenses")
-        print("2. Category-wise spending")
-        print("3. Biggest expense")
-        print("4. Overall spending")
-        print("5. Monthly analytics report")
-        print("6. Generate visual charts")
-        print("7. Export professional PDF report")
-        print("8. Add a new expense")
-        print("9. Search expenses")
-        print("10. Exit")
-
-        choice = input("\nEnter your choice (1-10): ").strip()
-
-        # Refresh dictionary records before each operation.
-        expenses = tracker.to_records()
-
-        if choice == "1":
-            show_all_expenses(expenses)
-
-        elif choice == "2":
-            show_category_totals(expenses)
-
-        elif choice == "3":
-            show_biggest_expense(expenses)
-
-        elif choice == "4":
-            show_overall_spending(expenses)
-
-        elif choice == "5":
-            display_monthly_summary(expenses)
-
-        elif choice == "6":
-            generate_expense_charts(expenses)
-
-        elif choice == "7":
-            generate_pdf_report(expenses)
-
-        elif choice == "8":
-            tracker.add_expense_interactive()
-
-        elif choice == "9":
-            search_expenses(expenses)
-
-        elif choice == "10":
-            print("\nThank you for using PyAnalytics!")
-            print("Exiting application...")
-            break
-
-        else:
-            print("\nInvalid choice. Please enter a number from 1 to 10.")
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "import":
+            result = db.import_csv(args.path)
+            print("CSV import completed.")
+            print(f"Imported: {result['imported']} | Duplicates: {result['duplicates']} | Skipped: {result['skipped']}")
+        elif args.command == "summary":
+            print_summary(args.month)
+        elif args.command == "add":
+            inserted = db.add_expense(args.date, args.category, args.description, args.amount)
+            print("Expense added successfully." if inserted else "Duplicate expense skipped; no new row added.")
+        elif args.command == "delete":
+            if db.delete_expense(args.id):
+                print(f"Expense {args.id} deleted successfully.")
+            else:
+                print(f"No expense found with ID {args.id}.")
+        elif args.command == "export":
+            count = db.export_csv(args.output)
+            print(f"Exported {count} expense(s) to {args.output}.")
+        elif args.command == "list":
+            records = db.get_all()
+            if not records:
+                print("No expenses found.")
+            for row in records:
+                print(f"{row['id']:>4} | {row['date']} | {row['category']:<15} | {row['description']:<25} | ₹{row['amount']:,.2f}")
+        elif args.command == "search":
+            tracker = ExpenseTracker()
+            matches = tracker.search_expenses(args.keyword)
+            if not matches:
+                print("No matching expenses found.")
+            for expense in matches:
+                print(expense)
+        elif args.command in {"charts", "report"}:
+            records = db.get_all()
+            if not records:
+                print("No expenses available. Import or add expenses first.")
+                return 0
+            if args.command == "charts":
+                from visuals import generate_expense_charts
+                generate_expense_charts(records)
+            else:
+                from pdf_report import generate_pdf_report
+                generate_pdf_report(records)
+        return 0
+    except (db.ExpenseDataError, FileNotFoundError, OSError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        # Keep CLI failures friendly while preserving a useful message.
+        print(f"Error: operation could not be completed ({exc}).", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

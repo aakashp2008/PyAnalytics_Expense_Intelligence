@@ -1,0 +1,33 @@
+
+date,category,description,amount
+2026-11-01,Food,Breakfast,80
+2026-11-02,Transport,College Bus,40
+2026-11-03,Education,Python Course,499
+2026-11-04,Food,Lunch,120
+2026-11-05,Shopping,Notebook,150
+2026-11-06,Transport,Auto Fare,100
+2026-11-07,Entertainment,Movie Ticket,200
+2026-11-08,Food,Dinner,180
+2026-11-09,Education,Programming Book,450
+2026-11-10,Shopping,Backpack,700
+2026-11-11,Food,Snacks,60
+2026-11-12,Transport,Train Ticket,120
+2026-11-13,Health,Medicine,150
+2026-11-14,Food,Lunch,130
+2026-11-15,Shopping,Water Bottle,250
+2026-11-16,Education,Stationery,100
+2026-11-17,Transport,College Bus,40
+2026-11-18,Food,Dinner,180
+2026-11-19,Entertainment,Game Purchase,350
+2026-11-20,Health,Medical Checkup,300
+2026-11-21,Food,Breakfast,80
+2026-11-22,Shopping,Headphones,899
+2026-11-23,Transport,Auto Fare,90
+2026-11-24,Education,Online Learning,299
+2026-11-25,Food,Lunch,120
+2026-11-26,Health,First Aid Kit,180
+2026-11-27,Shopping,Pen Set,80
+2026-11-28,Transport,Train Ticket,120
+2026-11-29,Food,Dinner,160
+2026-11-30,Entertainment,Event Ticket,250
+2026-12-01,Food,College Lunch,100.0
