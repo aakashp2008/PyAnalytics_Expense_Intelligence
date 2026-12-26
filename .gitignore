@@ -4,9 +4,3 @@ __pycache__/
 venv/
 .env
 .idea/
-# Local database and generated files
-*.db
-expenses.db
-test_report.json
-.pytest_cache/
-reports/
