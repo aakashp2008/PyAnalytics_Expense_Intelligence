@@ -1,135 +1,219 @@
-# 💰 PyAnalytics – Expense Intelligence System
+# 🌌 PRISM GALAXY — FULL FUSION EDITION
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/Storage-CSV-green" alt="CSV">
-  <img src="https://img.shields.io/badge/Visualization-Matplotlib-orange" alt="Matplotlib">
-  <img src="https://img.shields.io/badge/Reports-PDF-red" alt="PDF">
-  <img src="https://img.shields.io/badge/Architecture-Modular-purple" alt="Modular Architecture">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python">
+  <img src="https://img.shields.io/badge/Flask-Web%20Dashboard-black?logo=flask">
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite">
+  <img src="https://img.shields.io/badge/Testing-Pytest-green?logo=pytest">
+  <img src="https://img.shields.io/badge/Analytics-Data%20Visualization-orange">
+  <img src="https://img.shields.io/badge/Reports-PDF%20%7C%20Charts-purple">
+  <img src="https://img.shields.io/badge/Status-Completed-success">
 </p>
 
 <p align="center">
-  **Transform everyday expenses into meaningful financial insights.**
+  <b>A Python-powered expense intelligence and financial tracking system that combines a Flask web dashboard, SQLite database, command-line interface, CSV processing, financial analytics, interactive visualizations, and PDF reporting in one unified application.</b>
 </p>
-
-PyAnalytics is a Python-based expense management and financial analytics application that helps users record, organize, analyze, and understand their spending patterns through data processing, visualizations, intelligent search, and professional PDF reports.
 
 ---
 
 ## 📌 Overview
 
-Managing expenses is not just about recording transactions. Understanding where money goes is equally important.
+**PRISM GALAXY — FULL FUSION EDITION** is a Python-based expense management and analytics application designed to simplify personal expense tracking and transform transaction records into meaningful financial insights.
 
-**PyAnalytics – Expense Intelligence System** transforms ordinary expense records into meaningful financial insights through a menu-driven Python application.
+The application combines a command-line interface with a web-based dashboard, allowing users to manage expenses, analyze spending patterns, import CSV records, and generate reports.
 
-The application combines object-oriented programming, CSV file handling, data validation, analytics, visualization, and automated report generation.
+The system provides:
 
-## 🚀 Key Features
+- Expense tracking and management
+- Total spending overview
+- Category-wise spending analytics
+- Monthly expense filtering
+- CSV data import and validation
+- Interactive financial visualizations
+- PDF and JSON reports
+- Automated testing
+- SQLite-based persistent storage
 
-### 1. Expense Management
-- Add new expense records.
-- Validate dates, categories, descriptions, and amounts.
-- Save expenses permanently in CSV format.
-- Load previously saved records.
-
-### 2. Expense Tracking
-- Display all recorded expenses.
-- View transaction details.
-- Calculate total expenditure.
-- Identify the largest individual expense.
-
-### 3. Category-wise Analytics
-- Calculate spending for each category.
-- Compare expenditure across categories.
-- Identify the highest and lowest spending categories.
-
-### 4. Monthly Analytics Report
-Generate a spending summary containing:
-- Total expenditure.
-- Category-wise spending.
-- Highest and lowest spending categories.
-- Largest and smallest individual expenses.
-- Category spending percentages.
-
-### 5. Data Visualization
-Generate charts using Matplotlib:
-- Category Spending Chart.
-- Spending Distribution Chart.
-
-Generated charts are saved in the `reports/` directory.
-
-### 6. Professional PDF Reports
-Generate structured PDF reports using ReportLab, including:
-- Executive spending summary.
-- Category-wise analysis.
-- Expense statistics.
-- Visual charts.
-- Largest expense details.
-
-Output: `reports/PyAnalytics_Monthly_Report.pdf`
-
-### 7. Intelligent Expense Search
-Search expense records using:
-- Date.
-- Category.
-- Description.
-
-Supports partial keyword matching, case-insensitive searches, multiple results, and matching expense totals.
-
-### 8. CSV Data Cleaning
-- Skip blank rows.
-- Remove unnecessary whitespace.
-- Validate expense amounts.
-- Reject invalid or incomplete expense records.
-- Track invalid records detected by the expense tracker.
-
-### 9. JSON Report Export
-Export category-wise spending totals into a JSON report.
-
-Output: `report.json`
+The project demonstrates how Python, database management, web development, data processing, and software testing can work together to build a practical financial application.
 
 ---
 
-## 🏗️ Project Architecture
+## 🎯 Objectives
 
-PyAnalytics follows a modular architecture that separates application logic, data storage, expense management, analytics, and reporting.
+- Build a complete expense tracking application using Python.
+- Store financial records using SQLite.
+- Provide both CLI and web-based interfaces.
+- Import and validate expense records from CSV files.
+- Analyze spending by category and month.
+- Display financial information through a dashboard.
+- Generate charts and downloadable reports.
+- Implement input validation and error handling.
+- Verify application functionality through automated tests.
+- Organize the application using modular programming principles.
 
-| Module | Responsibility |
-|---|---|
-| `main.py` | Application menu and user interaction |
-| `tracker.py` | Expense and ExpenseTracker classes |
-| `storage.py` | CSV reading and writing |
-| `analytics.py` | Financial calculations and summaries |
-| `visuals.py` | Chart generation using Matplotlib |
-| `pdf_report.py` | Professional PDF report generation |
+---
 
-### Application Workflow
+## 🚀 Key Features
+
+### 🌌 1. Financial Dashboard
+
+The Flask dashboard provides an overview of financial activity.
+
+Features include:
+
+- Total expenditure overview
+- Expense statistics
+- Category-wise spending breakdown
+- Interactive spending chart
+- Recent transaction details
+- Financial summary cards
+- Organized dashboard layout
+
+---
+
+### 💳 2. Expense Manager
+
+Manage financial transactions through the web interface.
+
+Features include:
+
+- Add new expense records
+- View existing transactions
+- Delete individual expenses
+- Filter expenses by month
+- Validate expense amounts
+- Display input validation errors
+- Store records persistently in SQLite
+
+---
+
+### 📂 3. CSV Import and Processing
+
+Import expense records from CSV files.
+
+The application supports:
+
+- Required-column validation
+- Date validation
+- Amount validation
+- Invalid-row handling
+- Duplicate detection
+- Import summaries
+- Database insertion
+
+Expected CSV columns:
 
 ```text
-             Expense CSV Data
-                    |
-                    v
-              Storage Module
-                    |
-                    v
-              ExpenseTracker
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       Expense  Analytics   Search
-      Management Analysis
-          |         |
-          +----+----+
-               |
-               v
-        Output Generation
-               |
-       +-------+-------+
-       |       |       |
-       v       v       v
-      CSV    Charts   PDF
-             Reports Reports
+date,category,description,amount
+```
+
+---
+
+### 📊 4. Financial Analytics
+
+Analyze expense information using Python and SQL.
+
+Features include:
+
+- Total spending calculations
+- Category-wise expense aggregation
+- Monthly summaries
+- Spending distribution
+- Financial data analysis
+
+---
+
+### 📈 5. Data Visualization
+
+Generate graphical representations of financial data.
+
+Visualization features include:
+
+- Category spending charts
+- Spending distribution charts
+- Matplotlib-based visualizations
+- Interactive dashboard charts
+
+---
+
+### 📄 6. PDF and JSON Reports
+
+Generate structured financial reports.
+
+Supported outputs include:
+
+- PDF financial reports using ReportLab
+- Category-wise JSON exports
+- Generated chart images
+- Organized reporting outputs
+
+---
+
+### ⚙️ 7. Command-Line Interface
+
+The CLI provides direct access to expense management operations.
+
+Supported operations include:
+
+- Import expenses
+- Add transactions
+- List expenses
+- Search records
+- Delete transactions
+- Generate summaries
+- Export records
+- Generate charts
+- Generate PDF reports
+
+---
+
+### 🛡️ 8. Validation and Error Handling
+
+The application validates important user inputs.
+
+Validation includes:
+
+- Positive expense amounts
+- Finite numeric values
+- Valid CSV columns
+- Valid transaction dates
+- Duplicate record protection
+- Friendly error messages
+- Safe database operations
+
+---
+
+## 🧠 Application Architecture
+
+The application follows a modular architecture that separates database operations, business logic, analytics, reporting, and presentation.
+
+```text
+                 USER
+                   │
+          ┌────────┴────────┐
+          │                 │
+          ▼                 ▼
+      WEB DASHBOARD       CLI
+          │                 │
+          └────────┬────────┘
+                   │
+                   ▼
+            APPLICATION LOGIC
+                   │
+        ┌──────────┼──────────┐
+        │          │          │
+        ▼          ▼          ▼
+    EXPENSES    ANALYTICS   CSV PROCESSING
+        │          │          │
+        └──────────┼──────────┘
+                   │
+                   ▼
+              SQLITE DATABASE
+                   │
+          ┌────────┼────────┐
+          │        │        │
+          ▼        ▼        ▼
+        CHARTS    JSON      PDF
 ```
 
 ---
@@ -139,22 +223,29 @@ PyAnalytics follows a modular architecture that separates application logic, dat
 ```text
 PyAnalytics_Expense_Intelligence/
 │
-├── main.py
-├── tracker.py
-├── storage.py
-├── analytics.py
-├── visuals.py
-├── pdf_report.py
-├── README.md
-├── .gitignore
+├── app.py                  # Flask web application
+├── main.py                 # Command-line interface
+├── db.py                   # SQLite database operations
+├── tracker.py              # Expense tracking logic
+├── analytics.py            # Financial analytics
+├── visuals.py              # Chart generation
+├── pdf_report.py           # PDF report generation
+│
+├── templates/
+│   ├── base.html            # Main application layout
+│   ├── index.html           # Financial dashboard
+│   └── expenses.html        # Expense Manager
+│
+├── tests/
+│   └── test_db.py           # Automated tests
 │
 ├── data/
-│   └── expenses.csv
+│   └── expenses.csv         # Sample CSV data
 │
-└── reports/
-    ├── category_spending.png
-    ├── spending_distribution.png
-    └── PyAnalytics_Monthly_Report.pdf
+├── reports/                 # Generated reports
+├── requirements.txt         # Project dependencies
+├── README.md                # Documentation
+└── .gitignore
 ```
 
 ---
@@ -164,31 +255,30 @@ PyAnalytics_Expense_Intelligence/
 | Technology | Purpose |
 |---|---|
 | Python | Core application development |
-| OOP | Expense and tracker classes |
-| CSV | Persistent expense storage |
-| JSON | Category report export |
+| Flask | Web application framework |
+| SQLite | Database management |
+| HTML5 | Web page structure |
+| CSS3 | Interface styling |
+| JavaScript | Interactive functionality |
+| Jinja2 | Dynamic HTML templates |
+| Chart.js | Dashboard visualizations |
 | Matplotlib | Data visualization |
 | ReportLab | PDF report generation |
-| Datetime | Date validation and processing |
-| OS | File and directory management |
-| Math | Numeric validation |
+| Pytest | Automated testing |
+| Git & GitHub | Version control |
 
 ---
 
 ## 💻 Requirements
 
-- Python 3.x
-- Visual Studio Code, PyCharm, or another Python-compatible editor
-- Command Prompt or PowerShell
-
-### Required Libraries
-
-- Matplotlib
-- ReportLab
+- Python 3.10 or higher
+- pip package manager
+- Modern web browser
+- Git (for cloning the repository)
 
 ---
 
-## ⚙️ Installation and Setup
+## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 
@@ -196,150 +286,280 @@ PyAnalytics_Expense_Intelligence/
 git clone https://github.com/aakashp2008/PyAnalytics_Expense_Intelligence.git
 ```
 
-### 2. Navigate to the Project
+### 2. Open the Project
 
 ```bash
 cd PyAnalytics_Expense_Intelligence
 ```
 
-### 3. Install Dependencies
+### 3. Create a Virtual Environment
 
 ```bash
-py -m pip install matplotlib reportlab
+python -m venv .venv
 ```
 
-### 4. Run the Application
+### 4. Activate the Environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
 
 ```bash
-py main.py
+source .venv/bin/activate
+```
+
+### 5. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
 ---
 
-## ▶️ Application Menu
+## ▶️ Usage
 
-The application provides ten menu-driven operations.
+### 🌐 Run the Web Application
+
+Start the Flask application:
+
+```bash
+flask --app app run
+```
+
+Open the application in your browser:
 
 ```text
-============================================
-       PyAnalytics - EXPENSE INTELLIGENCE
-============================================
-
-1. Show all expenses
-2. Category-wise spending
-3. Biggest expense
-4. Overall spending
-5. Monthly analytics report
-6. Generate visual charts
-7. Export professional PDF report
-8. Add a new expense
-9. Search expenses
-10. Exit
-
-Enter your choice (1-10):
+http://127.0.0.1:5000/
 ```
 
----
+### Available Web Pages
 
-## 💾 Data Storage
-
-Expense records are stored locally in:
-
-```text
-data/expenses.csv
-```
-
-### Sample CSV Data
-
-```csv
-date,category,description,amount
-2026-11-01,Food,Breakfast,80
-2026-11-02,Transport,College Bus,40
-2026-11-03,Education,Python Course,499
-2026-11-04,Food,Lunch,120
-2026-11-05,Shopping,Notebook,150
-```
-
-The application uses CSV files for persistent storage without requiring an external database.
-
----
-
-## 📊 Generated Reports
-
-| Report | Output File |
+| Route | Function |
 |---|---|
-| Category Spending Chart | `category_spending.png` |
-| Spending Distribution Chart | `spending_distribution.png` |
-| PDF Analytics Report | `PyAnalytics_Monthly_Report.pdf` |
-| Category Totals | `report.json` |
-
-Generated visual and PDF reports are stored in the `reports/` directory. The JSON export uses its configured output filename.
+| `/` | Financial Dashboard |
+| `/expenses` | Expense Manager |
 
 ---
 
-## 🔐 Data Validation
+### 💻 Run the CLI
 
-PyAnalytics includes validation to improve data reliability.
+Display available commands:
 
-Validation covers:
-- Required expense fields.
-- Date format validation.
-- Non-empty categories and descriptions.
-- Numeric amount validation.
-- Positive expense values.
-- Finite numeric values.
-- Invalid CSV records.
+```bash
+python main.py --help
+```
+
+Import expense data:
+
+```bash
+python main.py import data/expenses.csv
+```
+
+View all-time spending:
+
+```bash
+python main.py summary
+```
+
+View monthly spending:
+
+```bash
+python main.py summary --month 2026-11
+```
+
+Add a new expense:
+
+```bash
+python main.py add --date 2026-11-12 --category Food --description "Lunch" --amount 120
+```
+
+List expenses:
+
+```bash
+python main.py list
+```
+
+Search expenses:
+
+```bash
+python main.py search lunch
+```
+
+Generate charts:
+
+```bash
+python main.py charts
+```
+
+Generate a PDF report:
+
+```bash
+python main.py report
+```
 
 ---
 
-## 🧠 Skills Demonstrated
+## 📝 Example Workflow
 
-- Python Programming
-- Object-Oriented Programming
-- File Handling
-- CSV and JSON Processing
-- Data Validation and Cleaning
-- Modular Programming
-- Data Structures
-- Financial Data Analysis
-- Data Visualization
-- Matplotlib
-- ReportLab
-- Search and Filtering
-- Problem Solving
-- Software Development
+### Step 1 — Import Expense Data
 
----
+Import records from a CSV file using the CLI.
 
-## 🔮 Future Enhancements
+### Step 2 — Open the Dashboard
 
-Potential improvements include:
+Launch the Flask application and view the financial dashboard.
 
-- SQLite database integration.
-- Interactive web dashboard.
-- Budget planning and tracking.
-- Monthly budget alerts.
-- Income and expense comparison.
-- Spending trend analysis.
-- Financial forecasting.
-- Recurring expense detection.
-- Automated unit testing.
+### Step 3 — Analyze Spending
+
+Explore total expenditure, category-wise analytics, and recent transactions.
+
+### Step 4 — Manage Expenses
+
+Open the Expense Manager to add, view, filter, or delete transactions.
+
+### Step 5 — Generate Reports
+
+Use the CLI to generate charts and PDF reports.
 
 ---
 
-## 🌍 Real-World Application
+## 🧪 Automated Testing
 
-PyAnalytics demonstrates how Python can transform basic financial records into useful spending insights.
+The project includes automated tests using Pytest.
 
-The project provides a foundation for a personal finance platform that could help users understand spending habits, compare expenses, monitor budgets, and make informed financial decisions.
+Run the complete test suite:
+
+```bash
+python -m pytest -v
+```
+
+The tests cover:
+
+- Database initialization
+- Expense insertion
+- Expense retrieval
+- CSV import
+- Duplicate detection
+- Expense deletion
+- Data export
+- CLI operations
+- Flask dashboard routes
+- Expense Manager functionality
+- Input validation
+
+Tests use temporary databases and test data to avoid modifying personal expense records.
+
+---
+
+## 🔐 Database Management
+
+The application uses SQLite for persistent expense storage.
+
+Database functionality includes:
+
+- Automatic database schema creation
+- Expense insertion and retrieval
+- Category-based aggregation
+- Monthly filtering
+- Parameterized SQL queries
+- Duplicate protection
+- CSV import and export
+
+The application uses parameterized SQL values to help protect database operations against SQL injection.
+
+---
+
+## 📊 Generated Outputs
+
+The project supports the generation of:
+
+```text
+reports/
+│
+├── category_spending.png
+├── spending_distribution.png
+└── PyAnalytics_Monthly_Report.pdf
+```
+
+Additional JSON category reports can also be generated through the reporting functionality.
+
+---
+
+## 🎬 Project Demonstration
+
+The project demonstration showcases the complete expense management workflow.
+
+1. Import expense records through the CLI.
+2. Launch the Flask web application.
+3. Explore the PRISM GALAXY dashboard.
+4. Add a new expense using the Expense Manager.
+5. View the updated transaction list.
+6. Demonstrate expense validation.
+7. Run the automated test suite.
+
+---
+
+## 🔄 Future Enhancements
+
+Potential future improvements include:
+
+- Advanced spending insights
+- Budget planning and tracking
+- Custom date-range analytics
+- Additional export formats
+- Recurring expense management
+- Enhanced report customization
+- Improved data visualization
+- Deployment to a cloud hosting platform
+- Additional automated test coverage
+
+---
+
+## 🎓 Real-World Application
+
+PRISM GALAXY demonstrates how an expense tracking system can help individuals organize financial records and understand spending patterns.
+
+A production version could be extended with budgeting tools, recurring transaction management, secure user accounts, and additional financial analytics.
+
+---
+
+## 📌 Important Note
+
+This project is intended for educational, portfolio, and learning purposes.
+
+Expense records are stored locally using SQLite. Users should maintain appropriate backups of their personal database and avoid sharing sensitive financial information.
 
 ---
 
 ## 📌 Resume Project Description
 
-**PyAnalytics – Expense Intelligence System**
+**PRISM GALAXY — Expense Intelligence System** — Developed a modular Python expense management application integrating Flask, SQLite, CSV processing, financial analytics, interactive dashboards, PDF reporting, and automated Pytest testing. Implemented expense validation, category-wise spending analysis, monthly filtering, and both CLI and web-based interfaces.
 
-Developed a modular Python-based expense management and analytics application using Object-Oriented Programming, CSV and JSON processing, Matplotlib, and ReportLab. Implemented expense tracking, data validation, category-wise analytics, keyword-based search, data visualization, persistent storage, and automated PDF report generation.
+---
+
+## 💡 Skills Demonstrated
+
+- Python Programming
+- Object-Oriented Programming
+- Flask Web Development
+- SQLite Database Management
+- SQL and Parameterized Queries
+- CSV Processing
+- Data Validation
+- Exception Handling
+- Financial Analytics
+- Data Visualization
+- HTML and CSS
+- JavaScript
+- Jinja Templates
+- PDF Report Generation
+- Automated Testing
+- Software Architecture
+- Git and GitHub
 
 ---
 
@@ -351,13 +571,24 @@ B.Tech Information Technology Student
 
 Panimalar Engineering College
 
-GitHub: [aakashp2008](https://github.com/aakashp2008)
+---
 
-**Project Repository:**  
-[PyAnalytics – Expense Intelligence System](https://github.com/aakashp2008/PyAnalytics_Expense_Intelligence)
+## 🔗 GitHub
+
+**GitHub:** [aakashp2008](https://github.com/aakashp2008)
+
+**Project Repository:**
+
+[PyAnalytics_Expense_Intelligence](https://github.com/aakashp2008/PyAnalytics_Expense_Intelligence)
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star.
+## ⭐ Support
 
-**Built with Python, curiosity, and continuous learning.**
+If you find this project interesting, consider giving the repository a ⭐ on GitHub.
+
+---
+
+## 📄 License
+
+This project is intended for educational, portfolio, and learning purposes.
